@@ -32,20 +32,14 @@ main{padding-top:120px}
 .hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 55%,transparent 100%)}
 .btn-main{display:block;width:100%;padding:16px 24px;background:linear-gradient(135deg,#FF2D55,#c90035);color:#fff;border:none;border-radius:9999px;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;text-align:center;cursor:pointer;box-shadow:0 8px 32px rgba(255,45,85,.45);transition:all .2s;text-decoration:none;line-height:1.2}
 .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,45,85,.55)}.btn-main:active{transform:translateY(0)}
-.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;background:#25D366;color:#fff;border:none;border-radius:9999px;font-size:13px;font-weight:900;text-transform:uppercase;cursor:pointer;text-decoration:none;width:100%}
 #sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:199;background:#fff;border-top:2px solid #FF2D55;padding:10px 16px 14px;display:none;align-items:center;gap:8px;transform:translateY(100%);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 #sticky-cta.show{transform:translateY(0)}
 @media(max-width:767px){#sticky-cta{display:flex}}
-#wa-float{position:fixed;bottom:80px;right:16px;z-index:199;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);cursor:pointer;text-decoration:none;animation:wapulse 2.5s infinite}
-@keyframes wapulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.4)}50%{box-shadow:0 4px 20px rgba(37,211,102,.5),0 0 0 10px rgba(37,211,102,0)}}
-@media(min-width:768px){#wa-float{bottom:24px;right:24px}}
 .ff{width:100%;padding:14px 20px;border:2px solid #f0e4ec;border-radius:9999px;font-size:14px;font-weight:600;outline:none;background:#fafafa;transition:border-color .2s;color:#1a1a2e;font-family:inherit}
 .ff:focus{border-color:#FF2D55;background:#fff}
 select.ff{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23FF2D55' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
 textarea.ff{border-radius:20px;min-height:80px;resize:none}
 #processing-modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);align-items:center;justify-content:center}
-#wa-popup{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);align-items:flex-end;justify-content:center;padding:0}
-@media(min-width:768px){#wa-popup{align-items:center;padding:16px}}
 #order-notif{position:fixed;bottom:80px;left:12px;z-index:198;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 32px rgba(0,0,0,.15);border-left:3px solid #FF2D55;max-width:260px;opacity:0;transform:translateY(16px);transition:all .4s;pointer-events:none}
 #order-notif.show{opacity:1;transform:translateY(0)}
 #sizeGuideModal{display:none;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px}
@@ -96,9 +90,6 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
   <span style="color:#d1d5db">|</span><span style="font-size:9px;font-weight:900;color:#6b7280">💳 Pay on Delivery</span>
 </div>
 
-<a id="wa-float" href="https://wa.me/2348039940408?text=Hi!%20I%20want%20to%20know%20more%20about%20the%20Invisible%20Push-Up%20Bra%20Pads" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
 <main>
 <section class="bra-offer" aria-labelledby="bra-main-title">
   <div class="bra-offer-copy">
@@ -257,7 +248,7 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
       <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#f0fdf4;border-radius:16px;border:1.5px solid #bbf7d0"><span style="font-size:26px">💳</span><div><p style="font-size:13px;font-weight:900;color:#15803d;margin:0 0 2px">Pay ONLY When Delivered</p><p style="font-size:11px;color:#9ca3af;margin:0;font-weight:500">No online payment. No card. Just cash on delivery.</p></div></div>
       <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#eff6ff;border-radius:16px;border:1.5px solid #bfdbfe"><span style="font-size:26px">🚀</span><div><p style="font-size:13px;font-weight:900;color:#1d4ed8;margin:0 0 2px">Fast Delivery — 1 to 2 Days</p><p style="font-size:11px;color:#9ca3af;margin:0;font-weight:500">Choose a preferred window. We’ll confirm delivery before dispatch.</p></div></div>
-      <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff0f5;border-radius:16px;border:1.5px solid #fce7f3"><span style="font-size:26px">💬</span><div><p style="font-size:13px;font-weight:900;color:#FF2D55;margin:0 0 2px">Real Customer Support</p><p style="font-size:11px;color:#9ca3af;margin:0;font-weight:500">Ask us about fit, availability or delivery on WhatsApp.</p></div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff0f5;border-radius:16px;border:1.5px solid #fce7f3"><span style="font-size:26px">💬</span><div><p style="font-size:13px;font-weight:900;color:#FF2D55;margin:0 0 2px">Real Customer Support</p><p style="font-size:11px;color:#9ca3af;margin:0;font-weight:500">We’ll confirm your delivery details after you order.</p></div></div>
       <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#fefce8;border-radius:16px;border:1.5px solid #fde68a"><span style="font-size:26px">🔒</span><div><p style="font-size:13px;font-weight:900;color:#854d0e;margin:0 0 2px">Delivery Confirmation</p><p style="font-size:11px;color:#9ca3af;margin:0;font-weight:500">We’ll confirm your preferred window before dispatch.</p></div></div>
     </div>
     <button onclick="scrollToOrder()" class="btn-main">Order Safely Now</button>
@@ -271,14 +262,10 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
       <details class="card"><summary style="padding:4px 0;font-size:13px;font-weight:900;color:#1a1a2e;cursor:pointer;display:flex;justify-content:space-between;align-items:center">When do I pay? <span style="color:#FF2D55;font-size:18px;flex-shrink:0;margin-left:8px">+</span></summary><p style="font-size:12px;color:#6b7280;line-height:1.6;font-weight:500;margin:10px 0 0">Pay the rider when your order arrives. The total is shown before you submit the form.</p></details>
       <details class="card"><summary style="padding:4px 0;font-size:13px;font-weight:900;color:#1a1a2e;cursor:pointer;display:flex;justify-content:space-between;align-items:center">Which size should I get? <span style="color:#FF2D55;font-size:18px;flex-shrink:0;margin-left:8px">+</span></summary><p style="font-size:12px;color:#6b7280;line-height:1.6;font-weight:500;margin:10px 0 0">Use the band number and cup letter on your best-fitting bra for a starting size. If two sizes match or your cup is outside A–D, message us for fitting help before ordering.</p></details>
       <details class="card"><summary style="padding:4px 0;font-size:13px;font-weight:900;color:#1a1a2e;cursor:pointer;display:flex;justify-content:space-between;align-items:center">How many times can I reuse it? <span style="color:#FF2D55;font-size:18px;flex-shrink:0;margin-left:8px">+</span></summary><p style="font-size:12px;color:#6b7280;line-height:1.6;font-weight:500;margin:10px 0 0">You can reuse the inserts with proper care. After each use, wash gently with mild soap and cool water. Let it air dry sticky side up. Avoid creams on your chest before applying.</p></details>
-      <details class="card"><summary style="padding:4px 0;font-size:13px;font-weight:900;color:#1a1a2e;cursor:pointer;display:flex;justify-content:space-between;align-items:center">How long does delivery take? <span style="color:#FF2D55;font-size:18px;flex-shrink:0;margin-left:8px">+</span></summary><p style="font-size:12px;color:#6b7280;line-height:1.6;font-weight:500;margin:10px 0 0">1 to 2 working days across Lagos. Same-day delivery available for orders placed before 12pm in Lagos Mainland and Island. You'll get a WhatsApp update once confirmed!</p></details>
+      <details class="card"><summary style="padding:4px 0;font-size:13px;font-weight:900;color:#1a1a2e;cursor:pointer;display:flex;justify-content:space-between;align-items:center">How long does delivery take? <span style="color:#FF2D55;font-size:18px;flex-shrink:0;margin-left:8px">+</span></summary><p style="font-size:12px;color:#6b7280;line-height:1.6;font-weight:500;margin:10px 0 0">1 to 2 working days across Lagos. Same-day delivery available for orders placed before 12pm in Lagos Mainland and Island. We’ll confirm your delivery details before dispatch.</p></details>
     </div>
     <div class="card" style="text-align:center">
       <p style="font-size:13px;font-weight:700;color:#1a1a2e;margin:0 0 12px">Still have questions?</p>
-      <a href="https://wa.me/2348039940408?text=Hi!%20I%20have%20a%20question%20about%20the%20Push-Up%20Bra%20Pads" target="_blank" rel="noopener" class="btn-wa">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Chat on WhatsApp
-      </a>
     </div>
   </div>
 </section>
@@ -303,14 +290,13 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
       <div id="sizeHint" style="display:none;padding:10px 14px;border-radius:14px;font-size:11px;font-weight:700;line-height:1.5"></div>
       <details id="bra-fit-guide" class="card" style="padding:12px 14px">
   <summary style="font-weight:800;cursor:pointer">Find your insert size from your bra label</summary>
-  <p style="font-size:13px;margin:8px 0">Use your usual bra’s band and cup, such as 36B. This is a fit guide. Check with us on WhatsApp if you’re between sizes.</p>
+  <p style="font-size:13px;margin:8px 0">Use your usual bra’s band and cup, such as 36B. This is a fit guide.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <label for="bra-band">Band<select id="bra-band" class="ff"><option value="">Choose</option><option value="28">28</option><option value="30">30</option><option value="32">32</option><option value="34">34</option><option value="36">36</option><option value="38">38</option><option value="40">40</option><option value="42">42</option></select></label>
     <label for="bra-cup">Cup<select id="bra-cup" class="ff"><option value="">Choose</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="DD+">DD+</option></select></label>
   </div>
   <p id="bra-fit-result" aria-live="polite" style="font-size:13px;margin:8px 0"></p>
   <button type="button" id="bra-use-fit" class="bra-fit-link" hidden>Use this size</button>
-  <a href="https://wa.me/2348039940408" target="_blank" rel="noopener" style="color:#a3173a">Ask about sizing on WhatsApp</a>
 </details>
       <div style="background:#fff;border-radius:20px;padding:16px;border:1.5px solid #f0e4ec">
         <p style="font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#9ca3af;margin:0 0 10px">Order Summary</p><p class="bra-note">Size · <strong id="bra-summary-size">Choose your size</strong></p>
@@ -361,15 +347,13 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
         <p style="font-size:20px;font-weight:900;color:#1A1A1A;letter-spacing:.04em;margin:0 0 5px">08039940408</p>
         <p style="font-size:11px;font-weight:700;color:#92400e;line-height:1.5;margin:0">We will call or text to confirm your order &amp; delivery time before dispatch.</p>
       </div>
-      <p style="font-size:13px;font-weight:600;color:#888;line-height:1.7;margin-bottom:22px">For faster communication or any questions about your order, please chat with us on WhatsApp.</p>
-      <a href="https://wa.me/2348039940408?text=Hi%2C+I+just+placed+an+order+for+the+Invisible+Bra+Pads+and+want+to+confirm+it" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-weight:900;font-size:14px;padding:18px 30px;border-radius:9999px;text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,.35)">💬 Chat With Us on WhatsApp</a>
+      <p style="font-size:13px;font-weight:600;color:#888;line-height:1.7;margin-bottom:22px">We’ll contact you to confirm your delivery details.</p>
     </div>  </div>
 </section>
 <footer style="padding:28px 16px;background:#1a1a2e;color:#fff;text-align:center"><div style="max-width:480px;margin:0 auto"><p style="font-size:15px;font-weight:900;font-family:'Playfair Display',Georgia,serif;letter-spacing:.1em;margin:0 0 6px">GLAMOUR &amp; GRACE</p><p style="font-size:11px;color:rgba(255,255,255,.5);margin:0 0 14px;font-weight:500">Premium Beauty &amp; Confidence Products</p><div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px"><a href="index.html" style="font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;font-weight:700">Home</a><a href="shaver.html" style="font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;font-weight:700">Lady Shaver</a><a href="v-lift.html" style="font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;font-weight:700">V-Lift</a></div><p style="font-size:9px;color:rgba(255,255,255,.3);margin:0;font-weight:500">© 2026 Glamour &amp; Grace. All rights reserved.</p></div></footer>
 </main>
 <div id="sticky-cta"><div style="flex:1"><p style="font-size:9px;font-weight:900;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em;margin:0">Invisible Bra Pads</p><p style="font-size:16px;font-weight:900;color:#FF2D55;margin:0;line-height:1">₦29,000</p></div><button onclick="scrollToOrder()" class="btn-main" style="width:auto;flex:1;padding:12px 16px;font-size:11px">Order Now 🛍️</button></div>
-<div id="wa-popup"><div style="background:#fff;border-radius:24px 24px 0 0;padding:24px 20px 32px;max-width:480px;width:100%;position:relative"><button onclick="document.getElementById('wa-popup').style.display='none'" style="position:absolute;top:14px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#9ca3af;padding:4px;line-height:1">✕</button><div style="width:46px;height:46px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div><h3 style="font-size:1.1rem;font-weight:900;font-family:'Playfair Display',Georgia,serif;text-align:center;color:#1a1a2e;margin:0 0 8px">Need Help Deciding?</h3><p style="font-size:12px;color:#6b7280;text-align:center;font-weight:600;margin:0 0 16px;line-height:1.5">Chat with us on WhatsApp — we'll answer any question and help you pick the right size in minutes.</p><a href="https://wa.me/2348039940408?text=Hi!%20I%20need%20help%20with%20the%20Push-Up%20Bra%20Pads" target="_blank" rel="noopener" class="btn-wa" style="margin-bottom:10px;text-decoration:none">💬 Chat on WhatsApp</a><button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'});document.getElementById('wa-popup').style.display='none'" class="btn-main">🛍️ Order Now Instead</button><p onclick="document.getElementById('wa-popup').style.display='none'" style="text-align:center;font-size:10px;color:#9ca3af;margin:10px 0 0;cursor:pointer;font-weight:600">Continue browsing</p></div></div>
-<div id="sizeGuideModal"><div style="background:#fff;border-radius:24px;padding:24px;max-width:360px;width:100%;position:relative;max-height:80vh;overflow-y:auto"><button onclick="document.getElementById('sizeGuideModal').style.display='none'" style="position:absolute;top:14px;right:14px;background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button><h3 style="font-size:1.1rem;font-weight:900;font-family:'Playfair Display',Georgia,serif;color:#1a1a2e;margin:0 0 16px">Size Guide</h3><div style="display:flex;flex-direction:column;gap:10px"><div style="padding:14px;background:#f0fdf4;border-radius:14px;border:1.5px solid #bbf7d0"><p style="font-size:13px;font-weight:900;color:#15803d;margin:0 0 3px">Small — A/B Cup</p><p style="font-size:11px;color:#6b7280;margin:0;font-weight:600">Band size 28–34 (e.g. 32A, 34A, 32B, 34B)</p></div><div style="padding:14px;background:#eff6ff;border-radius:14px;border:1.5px solid #bfdbfe"><p style="font-size:13px;font-weight:900;color:#1d4ed8;margin:0 0 3px">Medium — B/C Cup</p><p style="font-size:11px;color:#6b7280;margin:0;font-weight:600">Band size 34–38 (e.g. 34B, 36B, 36C, 38C)</p></div><div style="padding:14px;background:#fff0f5;border-radius:14px;border:1.5px solid #fce7f3"><p style="font-size:13px;font-weight:900;color:#FF2D55;margin:0 0 3px">Large — C/D Cup</p><p style="font-size:11px;color:#6b7280;margin:0;font-weight:600">Band size 36–42 (e.g. 38C, 38D, 40D, 42D)</p></div></div><p style="font-size:11px;color:#6b7280;font-weight:600;margin:14px 0 0;line-height:1.5">💡 When unsure, size up. Or <a href="https://wa.me/2348039940408" target="_blank" style="color:#FF2D55;font-weight:900">chat with us on WhatsApp</a>.</p></div></div>
+<div id="sizeGuideModal"><div style="background:#fff;border-radius:24px;padding:24px;max-width:360px;width:100%;position:relative;max-height:80vh;overflow-y:auto"><button onclick="document.getElementById('sizeGuideModal').style.display='none'" style="position:absolute;top:14px;right:14px;background:none;border:none;font-size:18px;cursor:pointer;color:#9ca3af">✕</button><h3 style="font-size:1.1rem;font-weight:900;font-family:'Playfair Display',Georgia,serif;color:#1a1a2e;margin:0 0 16px">Size Guide</h3><div style="display:flex;flex-direction:column;gap:10px"><div style="padding:14px;background:#f0fdf4;border-radius:14px;border:1.5px solid #bbf7d0"><p style="font-size:13px;font-weight:900;color:#15803d;margin:0 0 3px">Small — A/B Cup</p><p style="font-size:11px;color:#6b7280;margin:0;font-weight:600">Band size 28–34 (e.g. 32A, 34A, 32B, 34B)</p></div><div style="padding:14px;background:#eff6ff;border-radius:14px;border:1.5px solid #bfdbfe"><p style="font-size:13px;font-weight:900;color:#1d4ed8;margin:0 0 3px">Medium — B/C Cup</p><p style="font-size:11px;color:#6b7280;margin:0;font-weight:600">Band size 34–38 (e.g. 34B, 36B, 36C, 38C)</p></div><div style="padding:14px;background:#fff0f5;border-radius:14px;border:1.5px solid #fce7f3"><p style="font-size:13px;font-weight:900;color:#FF2D55;margin:0 0 3px">Large — C/D Cup</p><p style="font-size:11px;color:#6b7280;margin:0;font-weight:600">Band size 36–42 (e.g. 38C, 38D, 40D, 42D)</p></div></div><p style="font-size:11px;color:#6b7280;font-weight:600;margin:14px 0 0;line-height:1.5">💡 When unsure, size up.</p></div></div>
 <div id="processing-modal"><div style="background:#fff;border-radius:24px;padding:32px 24px;max-width:320px;width:100%;text-align:center;margin:16px"><div style="width:52px;height:52px;background:linear-gradient(135deg,#FF2D55,#c90035);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0" fill="none"/></svg></div><h3 style="font-size:1.1rem;font-weight:900;color:#1a1a2e;margin:0 0 6px;font-family:'Playfair Display',Georgia,serif">Processing Your Order</h3><p style="font-size:12px;color:#6b7280;font-weight:600;margin:0 0 18px" id="status-text">Securing your order...</p><div style="background:#f3f4f6;border-radius:9999px;height:8px;overflow:hidden;margin-bottom:8px"><div id="progress-bar"></div></div><p style="font-size:12px;font-weight:900;color:#FF2D55;margin:0" id="progress-percent">0%</p></div></div>
 
 
@@ -532,18 +516,12 @@ function showSizeHint(size) {
   const error = document.createElement('p');
   error.setAttribute('role','alert');
   error.style.color = '#a3173a';
-  const retryLink = document.createElement('a');
-  retryLink.textContent = 'Message us on WhatsApp about this order';
-  retryLink.target = '_blank';
-  retryLink.rel = 'noopener';
-  retryLink.hidden = true;
-  button.before(error,retryLink);
+  button.before(error);
   let savedOrderId;
   try { savedOrderId = sessionStorage.getItem('gg_bra_order_id'); } catch {}
   const orderId = savedOrderId || 'BRA-' + (globalThis.crypto?.randomUUID?.().slice(0,8) || Date.now().toString(36) + Math.random().toString(36).slice(2,7)).toUpperCase();
   form.elements.namedItem('order_id').value = orderId;
   try { sessionStorage.setItem('gg_bra_order_id', orderId); } catch {}
-  retryLink.href = 'https://wa.me/2348039940408?text=' + encodeURIComponent('Hi, please check my bra order ' + orderId + '.');
   let submitting = false;
   let backupEmail = null;
   let draftTimer;
@@ -630,7 +608,6 @@ function showSizeHint(size) {
     startCheckout();
     trackStep('OrderSubmitAttempt');
     trackedIssues.delete('OrderSaveFailed:sheet_unconfirmed');
-    retryLink.hidden = true;
     error.textContent = '';
     const order = Object.fromEntries(new FormData(form));
     const deliveryError = dpRecheck();
@@ -673,8 +650,7 @@ function showSizeHint(size) {
     } catch {
       checkoutIssue('OrderSaveFailed', 'sheet_unconfirmed');
       if (!backupEmail) backupEmail = emailOrder(payload, true).then(sent => { if (!sent) backupEmail = null; return sent; });
-      error.textContent = "We couldn’t confirm your order. You can retry or ask us to check the reference.";
-      retryLink.hidden = false;
+      error.textContent = "We couldn’t confirm your order. Please try again. Your order reference is " + orderId + ".";
       button.disabled = false;
       button.textContent = 'Try again';
       submitting = false;
