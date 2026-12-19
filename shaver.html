@@ -1242,14 +1242,6 @@
   var s=document.createElement('style');
   s.textContent='.field-error{color:#ef4444;font-size:11px;font-weight:700;margin:5px 0 0 4px;display:block}@keyframes errShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.err-field{border:2px solid #ef4444!important;animation:errShake .35s ease!important;border-radius:12px!important}';
   document.head.appendChild(s);
-  var _oid=null;
-  function getOrderId(pid){
-    if(_oid)return _oid;
-    var pm={hf_001:'HF',vlift_001:'VL',vsculpt_001:'VS',bra_001:'BP',pc_001:'PC',shaver_001:'SH'};
-    var pfx=pm[pid]||'GG';
-    var rnd=function(n){return Math.random().toString(36).substr(2,n).toUpperCase().replace(/[^A-Z0-9]/g,'0').substr(0,n);};
-    _oid=pfx+'-'+rnd(8)+'-'+rnd(5);return _oid;
-  }
   function getAttr(){
     var p=new URLSearchParams(window.location.search);
     var gc=function(n){var m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)'));return m?decodeURIComponent(m[2]):'';};
@@ -1267,8 +1259,65 @@
   var form=document.getElementById('orderForm');
   if(!form)return;
   var _formPid=form.getAttribute('data-pid')||'product_001';
-  getOrderId(_formPid);
-  var _done=false;
+  const orderKey='gg_shaver_order_id';
+  const orderEndpoint="https://script.google.com/macros/s/AKfycbzDW18TOhtX7T7e5HcXu6bzwrs5Kpq56fgk9FdHmuy8XLrPgSq6PNiHor8OAGs_Xq51Aw/exec";
+  let orderId;
+  try { orderId=sessionStorage.getItem(orderKey); } catch {}
+  orderId=orderId||'SH-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)).toUpperCase();
+  document.getElementById('order_id').value=orderId;
+  try { sessionStorage.setItem(orderKey,orderId); } catch {}
+
+  let _done=false;
+  let draftTimer;
+  let draftRequest;
+  let draftSaved=false;
+  let backupEmail=null;
+  const nowLagos=()=>new Date().toLocaleString('en-GB',{timeZone:'Africa/Lagos'});
+  const formatAmount=value=>'₦'+value.toLocaleString('en-NG');
+
+  async function saveOrderRow(payload,timeout) {
+    const response=await fetch(orderEndpoint,{
+      method:'POST',headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify(payload),signal:AbortSignal.timeout(timeout)
+    });
+    if(!response.ok || (await response.json()).ok!==true) throw new Error('Sheet did not acknowledge the order');
+  }
+
+  function scheduleDraft() {
+    if(_done || draftSaved || draftRequest) return;
+    clearTimeout(draftTimer);
+    draftTimer=setTimeout(()=>{
+      if(_done) return;
+      const values=Object.fromEntries(new FormData(form));
+      const name=values.name.trim();
+      const phone=values.phone.trim();
+      const address=values.address.trim();
+      if(phone.replace(/\D/g,'').length<10 || (!name&&!address)) return;
+      draftRequest=saveOrderRow({
+        action:'draft',order_id:orderId,date:nowLagos(),
+        name,customer_name:name,phone,address,
+        product:values.product_name,product_name:values.product_name,quantity:'1',
+        state:'Lagos',city:values.location,location:values.location,
+        amount:formatAmount(Number(values.product_price))
+      },5000).then(()=>{draftSaved=true;}).catch(error=>{
+        console.warn('Shaver draft save unconfirmed:',error);
+      }).finally(()=>{draftRequest=null;});
+    },8000);
+  }
+
+  form.addEventListener('input',scheduleDraft);
+  form.addEventListener('change',scheduleDraft);
+
+  async function sendOrderEmail(payload) {
+    try {
+      if(typeof emailjs==='undefined') throw new Error('Order email is unavailable');
+      await emailjs.send('service_gxhivxk','template_239s5yz',payload,{publicKey:'_h1UzYlyePtWt0IqM'});
+      return true;
+    } catch(error) {
+      console.warn('Shaver order email failed:',error);
+      return false;
+    }
+  }
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     if(_done)return;
@@ -1289,6 +1338,7 @@
     });
     if(first){e.preventDefault();e.stopImmediatePropagation();first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{first.focus();}catch(x){}},400);return;}
     _done=true;
+    clearTimeout(draftTimer);
     window._shaverOrderProcessing?.(true);
     const feedback=document.getElementById('shaverSubmitError');
     feedback.hidden=true;
@@ -1297,10 +1347,15 @@
     var fd=new FormData(form),d=Object.fromEntries(fd.entries());
     var nm=d.name||'',ph=d.phone||'',aph=d.alt_phone||'None',addr=d.address||'',
         loc=d.location||'',pname=d.product_name||'Product',pprice=d.product_price||'0',
-        tot=parseInt(pprice)||0,ts=new Date().toLocaleString();
-    var orderId=getOrderId(_formPid);
-    var oidHidden=document.getElementById('order_id');if(oidHidden)oidHidden.value=orderId;
+        tot=Number(pprice)||0,ts=nowLagos();
     var attr=getAttr();
+    const sheetOrder={
+      ...attr,action:'order',order_id:orderId,date:ts,
+      name:nm.trim(),customer_name:nm.trim(),phone:ph.trim(),alt_phone:d.alt_phone?.trim()||'',
+      product:pname,product_name:pname,quantity:'1',state:'Lagos',city:loc,location:loc,address:addr.trim(),
+      amount:formatAmount(tot),currency:'NGN',payment_method:'Pay on Delivery',delivery_fee:'FREE',
+      availability_confirmed:document.getElementById('availabilityCheck').checked?'Yes':''
+    };
     var _p=['*NEW ORDER* \uD83D\uDCE6\n--------------------------','Order ID: '+orderId];
     if(nm)_p.push('\uD83D\uDC64 *NAME:* '+nm);
     if(ph)_p.push('\uD83D\uDCDE *PHONE:* '+ph);
@@ -1329,10 +1384,15 @@
       referrer:attr.referrer||'',landing_page:attr.landing_page||''};
     if(d.size)ep.size=d.size;
     try {
-      if (typeof emailjs === 'undefined') throw new Error('Order email is unavailable');
-      await emailjs.send('service_gxhivxk','template_239s5yz',ep,{publicKey:'_h1UzYlyePtWt0IqM'});
+      await draftRequest;
+      await saveOrderRow(sheetOrder,15000);
     } catch (error) {
-      console.error('Shaver order submission failed:',error);
+      console.error('Shaver sheet save unconfirmed:',error);
+      if(!backupEmail) {
+        backupEmail=sendOrderEmail({
+          ...ep,message:'RECOVERY — SHEET SAVE UNCONFIRMED. CHECK ORDER ID BEFORE DISPATCH.\n\n'+ep.message
+        }).then(sent=>{if(!sent)backupEmail=null;return sent;});
+      }
       feedback.textContent='We couldn’t confirm your order. Please try again. Reference: '+orderId;
       feedback.hidden=false;
       if(btn){btn.disabled=false;btn.textContent='Try Again — Pay on Delivery';}
@@ -1341,7 +1401,9 @@
       return;
     }
 
+    try { sessionStorage.removeItem(orderKey); } catch {}
     showOrderConfirmed(orderId);
+    Promise.resolve(backupEmail).then(sent=>{if(!sent)sendOrderEmail(ep);});
     if (typeof fbq === 'function') {
       const tracking={order_id:orderId,content_name:pname,content_ids:[_formPid],content_type:'product',value:tot,currency:'NGN',payment_method:'Pay on Delivery'};
       try {
